@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'adresse_livraison.dart';
 
 class AdresseRecuperation extends StatefulWidget {
   final String typeObjet;
@@ -62,12 +63,15 @@ class _AdresseRecuperationState
               ElevatedButton(
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    ScaffoldMessenger.of(context)
-                        .showSnackBar(
-                      const SnackBar(
-                        content: Text('Adresse validée'),
-                      ),
-                    );
+                    Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => AdresseLivraison(
+      typeObjet: widget.typeObjet,
+      adresseRecuperation: adresseController.text.trim(),
+    ),
+  ),
+);
                   }
                 },
                 child: const Text('Continuer'),
