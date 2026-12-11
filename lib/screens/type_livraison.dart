@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'suivi_livraison.dart';
 
 class TypeLivraison extends StatefulWidget {
   final String typeObjet;
@@ -64,7 +65,19 @@ class _TypeLivraisonState extends State<TypeLivraison> {
             ElevatedButton(
               onPressed: livraisonSelectionnee == null
                   ? null
-                  : () {},
+                  : () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SuiviLivraison(
+          typeObjet: widget.typeObjet,
+          adresseRecuperation: widget.adresseRecuperation,
+          adresseLivraison: widget.adresseLivraison,
+          typeLivraison: livraisonSelectionnee!,
+        ),
+      ),
+    );
+  },
               child: const Text('Continuer'),
             ),
           ],
