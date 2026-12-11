@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'type_objet.dart';
+import 'mes_livraisons.dart';
 
 class Accueil extends StatelessWidget {
   const Accueil({super.key});
@@ -41,7 +42,18 @@ class Accueil extends StatelessWidget {
 },
               child: const Text('Commencer une livraison'),
             ),
-          ],
+          const SizedBox(height: 15),
+ElevatedButton(
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const MesLivraisons(),
+      ),
+    );
+  },
+  child: const Text('Mes livraisons'),
+),],
         ),
       ),
     );
