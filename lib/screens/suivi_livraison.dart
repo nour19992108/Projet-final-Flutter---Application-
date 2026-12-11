@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'livraison_terminee.dart';
 
 class SuiviLivraison extends StatelessWidget {
   final String typeObjet;
@@ -48,7 +49,14 @@ class SuiviLivraison extends StatelessWidget {
             const Text('Votre colis est en route'),
             const SizedBox(height: 30),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const LivraisonTerminee(),
+    ),
+  );
+},
               child: const Text('Terminer la livraison'),
             ),
           ],
