@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'adresse_recuperation.dart';
 
 class TypeObjet extends StatefulWidget {
   const TypeObjet({super.key});
@@ -51,8 +52,17 @@ class _TypeObjetState extends State<TypeObjet> {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: objetSelectionne == null
-                  ? null
-                  : () {},
+    ? null
+    : () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => AdresseRecuperation(
+              typeObjet: objetSelectionne!,
+            ),
+          ),
+        );
+      },
               child: const Text('Continuer'),
             ),
           ],
