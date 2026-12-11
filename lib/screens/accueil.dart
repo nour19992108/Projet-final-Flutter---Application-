@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'type_objet.dart';
 
 class Accueil extends StatelessWidget {
   const Accueil({super.key});
@@ -30,7 +31,14 @@ class Accueil extends StatelessWidget {
             const Text('On est là pour livrer tout'),
             const SizedBox(height: 30),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const TypeObjet(),
+    ),
+  );
+},
               child: const Text('Commencer une livraison'),
             ),
           ],
